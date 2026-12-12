@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>archiveximik, диджей</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎧%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#14101c; --panel:#1f1830; --panel2:#2a2140; --line:#3a2f52;
+  --text:#f3effa; --muted:#a79cbd; --pink:#ff3d8f; --ice:#7fe3ff;
+  --display:"Unbounded","Arial Black",Impact,sans-serif;
+  --body:"Manrope","Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body)}
+main{max-width:1020px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05}
+h2{font-size:clamp(24px,4.5vw,36px);font-weight:800;margin-bottom:26px;letter-spacing:-.01em}
+section{padding:64px 0;border-top:1px solid var(--line)}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.note{color:var(--muted);max-width:60ch;margin:0 0 22px}
+
+.btn{display:inline-block;background:var(--pink);color:#17121f;font:600 17px var(--body);padding:14px 26px;border-radius:999px;text-decoration:none;border:2px solid var(--pink);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#ff6aa9;border-color:#ff6aa9}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.alt{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ice);background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:72px 0 80px}
+.hero h1{font-size:clamp(36px,9.5vw,100px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere;margin-bottom:22px}
+.hero p{max-width:32ch;color:var(--muted);margin:0 0 30px;font-size:20px}
+.stamp{width:210px;aspect-ratio:1;border:2px solid var(--pink);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel);transform:rotate(3deg)}
+.stamp .n{font:600 14px var(--body)}
+.stamp b{font:800 76px/1 var(--display);color:var(--pink)}
+.stamp .s{font:400 14px/1.35 var(--body);color:var(--muted)}
+
+.tags{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 22px;list-style:none}
+.tags li{background:var(--panel);border:1px solid var(--line);padding:10px 20px;border-radius:999px;font-weight:600}
+.tags li:nth-child(odd){border-color:var(--pink)}
+
+.ticket{display:grid;grid-template-columns:200px 1fr;background:var(--panel);border:2px solid var(--pink);border-radius:16px;overflow:hidden}
+.ticket .date{background:var(--pink);color:#17121f;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;border-right:3px dashed var(--bg)}
+.ticket .date b{font:800 64px/1 var(--display)}
+.ticket .date span{font:600 18px var(--body)}
+.ticket .info{padding:24px 28px;display:grid;gap:8px;align-content:center}
+.ticket h3{font-size:clamp(22px,3.5vw,32px);font-weight:800}
+.ticket p{margin:0;color:var(--muted)}
+.ticket .time{color:var(--text);font-weight:600}
+.ticket .btn{justify-self:start;margin-top:10px;padding:10px 20px;font-size:16px}
+
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.clubs h3.sub{grid-column:1/-1;font-size:20px;font-weight:500;margin:0}
+.club{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 20px;min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;transition:border-color .15s,transform .15s}
+.club:hover{border-color:var(--ice);transform:translateY(-3px)}
+.club b{font:800 22px/1.1 var(--display);overflow-wrap:anywhere}
+.club small{color:var(--muted);font-size:14px}
+.club.now{background:var(--panel2);border-color:var(--pink)}
+.club.now small{color:var(--pink);font-weight:600}
+
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:400 17px var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;width:100%}
+textarea{min-height:96px;resize:vertical}
+#sent{margin:18px 0 0;color:var(--ice)}
+#out{margin-top:18px;max-width:560px;display:none}
+#out textarea{min-height:170px}
+#out .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;align-items:center}
+#status{color:var(--ice)}
+
+footer{padding:40px 0;color:var(--muted);border-top:1px solid var(--line);font-size:15px}
+
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;padding:48px 0 56px}
+  .stamp{width:170px}
+  .stamp b{font-size:60px}
+  .ticket{grid-template-columns:1fr}
+  .ticket .date{border-right:0;border-bottom:3px dashed var(--bg);flex-direction:row;align-items:baseline;gap:12px}
+  .ticket .date b{font-size:48px}
+  section{padding:48px 0}
+}
+@media (prefers-reduced-motion:reduce){.club,.btn{transition:none}.club:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>archive<wbr>ximik</h1>
+      <p>Диджей. Играю то, что слушает каждый: рэп, тренды, свежие релизы.</p>
+      <div class="btns">
+        <a class="btn" href="#zayavka">Позвать на выступление</a>
+        <a class="btn alt" href="#afisha">Афиша</a>
+      </div>
+    </div>
+    <div class="stamp" aria-label="Ближайшее выступление 27 декабря, DRAGON GATE, 17:00–21:30">
+      <span class="n">Ближайший сет</span>
+      <b>27</b>
+      <span class="s">декабря, DRAGON GATE, 17:00–21:30</span>
+    </div>
+  </header>
+
+  <section id="muzyka">
+    <h2>Что играю</h2>
+    <ul class="tags">
+      <li>Рэп</li><li>Свежие тренды</li><li>Артисты SoundCloud</li><li>Свои миксы и переходы</li><li>Свежие релизы</li>
+    </ul>
+    <p class="note">Подстраиваю сет под зал. Основная аудитория — подростки, поэтому слежу за тем, что реально звучит сейчас.</p>
+  </section>
+
+  <section id="afisha">
+    <h2>Афиша</h2>
+    <article class="ticket">
+      <div class="date"><b>27</b><span>декабря</span></div>
+      <div class="info">
+        <h3>DRAGON GATE</h3>
+        <p>Проспект Жибек Жолы, 66/1</p>
+        <p class="time">17:00–21:30</p>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=DRAGON+GATE+Жибек+Жолы+66/1+Алматы" target="_blank" rel="noopener">Как добраться</a>
+      </div>
+    </article>
+
+    <div class="clubs">
+      <h3 class="sub">Где играл</h3>
+      <div class="club now"><b>DRAGON GATE</b><small>играю сейчас</small></div>
+      <div class="club"><b>MOTOR</b></div>
+      <div class="club"><b>ZION</b></div>
+      <div class="club"><b>BARXATBAR</b></div>
+      <div class="club"><b>RAIBAR</b></div>
+      <div class="club"><b>И другие</b><small>список растёт</small></div>
+    </div>
+  </section>
+
+  <section id="zayavka">
+    <h2>Заявка на выступление</h2>
+    <p class="note">Заполните форму, и заявка сразу придёт мне. Я отвечу в Telegram или по телефону.</p>
+    <form id="f">
+      <label>Ваше имя
+        <input id="name" required autocomplete="name">
+      </label>
+      <label>Как с вами связаться
+        <input id="contact" required placeholder="Telegram @ник или телефон">
+      </label>
+      <label>Тип мероприятия
+        <select id="type">
+          <option>Клубная вечеринка</option><option>Частная вечеринка</option><option>Школьное или студенческое мероприятие</option><option>Корпоратив</option><option>Другое</option>
+        </select>
+      </label>
+      <label>Дата и город
+        <input id="when" placeholder="например, 15 января, Алматы">
+      </label>
+      <label>Подробности
+        <textarea id="more" placeholder="Площадка, длительность, примерное число гостей"></textarea>
+      </label>
+      <input id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <p id="sent" role="status"></p>
+    <div id="out">
+      <label>Готовое сообщение
+        <textarea id="msg" readonly></textarea>
+      </label>
+      <div class="row">
+        <button class="btn" type="button" id="copy">Скопировать</button>
+        <span id="status" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakty">
+    <h2>Контакты</h2>
+    <div class="btns">
+      <a class="btn alt" href="https://t.me/archiveximik">Telegram</a>
+      <a class="btn alt" href="https://www.instagram.com/archiveximik/">Instagram</a>
+      <a class="btn alt" href="https://soundcloud.com/archiveximik">SoundCloud</a>
+    </div>
+  </section>
+
+  <footer>archiveximik, диджей и организатор мероприятий</footer>
+</main>
+
+<script>
+(function(){
+  // ВСТАВЬТЕ СЮДА АДРЕС ВОРКЕРА (кнопка Visit в Cloudflare), в кавычках
+  var ENDPOINT='https://ВАШ-ВОРКЕР.workers.dev';
+
+  var f=document.getElementById('f'), out=document.getElementById('out'),
+      msg=document.getElementById('msg'), st=document.getElementById('status'),
+      sent=document.getElementById('sent');
+  function val(id){return document.getElementById(id).value.trim();}
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]');
+    btn.disabled=true; btn.textContent='Отправляю…'; sent.textContent=''; out.style.display='none';
+    var data={name:val('name'),contact:val('contact'),type:val('type'),when:val('when'),more:val('more'),website:val('website')};
+
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){
+        if(!r.ok) throw new Error('send failed');
+        f.reset();
+        sent.textContent='Заявка отправлена. Я скоро отвечу в Telegram или по телефону.';
+      })
+      .catch(function(){
+        var t=['Здравствуйте, archiveximik!','Меня зовут '+data.name+'.','Хочу пригласить вас на мероприятие: '+data.type+'.'];
+        if(data.when) t.push('Дата и город: '+data.when+'.');
+        if(data.more) t.push('Подробности: '+data.more);
+        t.push('Связь: '+data.contact);
+        msg.value=t.join('\n');
+        out.style.display='block';
+        sent.textContent='Не получилось отправить автоматически. Скопируйте сообщение ниже и пришлите мне в Telegram.';
+      })
+      .then(function(){btn.disabled=false; btn.textContent='Отправить заявку';});
+  });
+
+  document.getElementById('copy').addEventListener('click',function(){
+    function ok(){st.textContent='Скопировано';}
+    function fallback(){
+      msg.select();
+      try{document.execCommand('copy');ok();}catch(e){st.textContent='Выделите текст и скопируйте вручную';}
+    }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg.value).then(ok,fallback);}
+      else{fallback();}
+    }catch(e){fallback();}
+  });
+})();
+</script>
+</body>
+</html>
